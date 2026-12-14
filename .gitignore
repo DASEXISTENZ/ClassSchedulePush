@@ -1,0 +1,25 @@
+# 真实配置：含 bot token 与日历 authtoken，绝不能提交
+config.json
+
+# PB 账号密码（DPAPI 加密，仅本机可用）
+pb-credential.xml
+
+# 运行时状态与个人数据
+state.json
+plan.json
+activity-items.json
+activity-state.json
+pb-cookies.json
+*.tmp
+
+# 抓取结果与日志
+data/
+logs/
+out/
+
+# 依赖
+node_modules/
+
+# 编辑器
+.vscode/
+.DS_Store

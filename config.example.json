@@ -1,0 +1,33 @@
+{
+  "icsUrl": "https://putrablastdk.upm.edu.my/calendar/export_execute.php?userid=YOUR_USER_ID&authtoken=YOUR_AUTHTOKEN",
+  "days": 14,
+  "stateFile": "state.json",
+  "overdueDays": 14,
+  "storage": {
+    "dir": "data"
+  },
+  "telegram": {
+    "token": "1234567890:REPLACE_WITH_YOUR_BOT_TOKEN",
+    "chatId": "REPLACE_WITH_YOUR_CHAT_ID",
+    "layout": "table"
+  },
+  "courses": {
+    "CCS3003": "离散结构",
+    "CSS3100": "问题解决与编程概念",
+    "LPE2404": "学术互动与演示",
+    "LPM2113": "马来语交际 II",
+    "FEM2316": "诚信与反腐败",
+    "FEM2403": "马来西亚政治与社会"
+  },
+  "pbCourseIds": {
+    "CCS3003": 4976,
+    "CSS3100": 5409,
+    "LPE2404": 9341,
+    "LPM2113": 7833,
+    "FEM2316": 6240,
+    "FEM2403": 6260
+  },
+  "manualTodos": [],
+  "semesterStart": "2026-09-01",
+  "breakWeeks": []
+}
