@@ -141,7 +141,32 @@ export function relativeLabel(dt, now) {
 }
 
 export async function loadConfig() {
-  return JSON.parse(await readFile(join(here, 'config.json'), 'utf8'));
+  const file = join(here, 'config.json');
+  try {
+    return JSON.parse(await readFile(file, 'utf8'));
+  } catch (e) {
+    if (e.code === 'ENOENT') {
+      throw Object.assign(new Error([
+        '',
+        '❌ 还没有 config.json',
+        '',
+        '   第一次用：跑 setup.cmd（向导，会问你日历链接和 bot token）',
+        '   手动来：copy config.example.json config.json   然后填值',
+        '',
+      ].join('\n')), { friendly: true });
+    }
+    if (e instanceof SyntaxError) {
+      throw Object.assign(new Error([
+        '',
+        '❌ config.json 不是合法 JSON：' + e.message,
+        '',
+        '   常见原因：少了逗号、多了逗号、引号用了中文引号、或者被编辑器改成了 BOM。',
+        '   拿 config.example.json 对照一下结构。',
+        '',
+      ].join('\n')), { friendly: true });
+    }
+    throw e;
+  }
 }
 
 async function loadPlanLedger() {

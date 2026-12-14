@@ -1,5 +1,7 @@
 # PB 待办推送（PutraBLAST → Telegram）
 
+仓库：<https://github.com/DASEXISTENZ/ClassSchedulePush>
+
 把 PutraBLAST 日历里的作业、考试、上课时间变成每天早上一条 Telegram 消息。
 
 **零依赖**：只用 Node.js 内置模块，不用 `npm install`。

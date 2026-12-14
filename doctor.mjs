@@ -39,7 +39,14 @@ try {
   config = await loadConfig();
   ok('config.json 存在且能解析');
 } catch (e) {
-  fail(`读不到 config.json：${e.message}\n     先跑 setup.cmd，或复制 config.example.json 改名后填值`);
+  if (e?.friendly) {
+    const body = e.message
+      .split('\n')
+      .map((l) => l.replace(/^\s*❌\s*/, '').trimEnd())
+      .filter((l) => l.trim())
+      .join('\n      ');
+    fail(body);
+  } else fail(`读不到 config.json：${e.message}\n     先跑 setup.cmd，或复制 config.example.json 改名后填值`);
 }
 
 if (config) {

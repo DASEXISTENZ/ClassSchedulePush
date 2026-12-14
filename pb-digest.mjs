@@ -11,9 +11,14 @@ import { runDigest } from './core.mjs';
 
 const args = process.argv.slice(2);
 const daysAt = args.indexOf('--days');
-await runDigest({
-  remind: args.includes('--remind'),
-  dry: args.includes('--dry'),
-  force: args.includes('--force'),
-  days: daysAt >= 0 ? Number(args[daysAt + 1]) : undefined,
-});
+try {
+  await runDigest({
+    remind: args.includes('--remind'),
+    dry: args.includes('--dry'),
+    force: args.includes('--force'),
+    days: daysAt >= 0 ? Number(args[daysAt + 1]) : undefined,
+  });
+} catch (e) {
+  if (e?.friendly) { console.error(e.message); process.exit(1); }
+  throw e;
+}

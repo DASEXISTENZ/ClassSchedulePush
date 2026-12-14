@@ -242,6 +242,7 @@ function show(plan) {
   if (done.length) console.log(`\n（已完成 ${done.length} 条）`);
 }
 
+try {
 if (args.includes('--sync')) {
   const plan = await sync();
   if (args.includes('--list')) show(plan);
@@ -251,6 +252,12 @@ if (args.includes('--sync')) {
   await setStatus(args[args.indexOf('--undo') + 1], 'todo');
 } else {
   const plan = await loadPlan();
-  if (args.includes('--stats')) console.log(JSON.stringify(plan.stats ?? {}, null, 2));
+  if (!plan.items?.length) {
+    console.log('台账是空的（还没同步过，或者都做完了）。重建一次： node plan.mjs --sync');
+  } else if (args.includes('--stats')) console.log(JSON.stringify(plan.stats ?? {}, null, 2));
   else show(plan);
+}
+} catch (e) {
+  if (e?.friendly) { console.error(e.message); process.exit(1); }
+  throw e;
 }
